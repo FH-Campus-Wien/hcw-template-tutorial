@@ -103,7 +103,10 @@ index.qmd                 Inhalt und Metadaten der Anleitung
 _quarto.yml               Projekt- und PDF-Einstellungen
 references.bib            Literaturdatenbank im BibTeX-Format
 images/                   Screenshots und Abbildungen
-_extensions/hcw/          freigegebene Kopie des gemeinsamen HCW-Formats
+_extensions/
+└── FH-Campus-Wien/hcw/   freigegebene Kopie des gemeinsamen HCW-Formats
+hcw-format-version.txt    übernommener Release-Tag des HCW-Formats
+scripts/                  lokale Werkzeuge für Vorlagenbetreuer:innen
 .vscode/                  Tasks, Erweiterungen und Editor-Einstellungen
 build/anleitung.pdf       erzeugtes Ergebnis
 ```
@@ -231,9 +234,64 @@ Direkte Links können ebenfalls in Markdown geschrieben werden:
 
 Die zentrale Quelle des Layouts ist
 <https://github.com/FH-Campus-Wien/hcw-quarto-format>. Diese Vorlage enthält
-eine konkrete Kopie unter `_extensions/hcw/`, damit normale Builds keine
-Netzwerkverbindung benötigen und sich nicht unerwartet verändern.
+eine konkrete Kopie unter `_extensions/FH-Campus-Wien/hcw/`, damit normale
+Builds keine Netzwerkverbindung benötigen und sich nicht unerwartet verändern.
 
 Format-Aktualisierungen werden von den Vorlagenbetreuer:innen bewusst getestet
 und anschließend als eigener Commit übernommen. Studierende müssen die
 Erweiterung weder installieren noch aktualisieren.
+
+## Für Maintainer: HCW-Format aktualisieren
+
+Der aktuelle Release-Tag steht in `hcw-format-version.txt`. Für ein Update:
+
+1. Im Repository `hcw-quarto-format` die neue Version in `_extension.yml`
+   eintragen, testen und mit einem Tag wie `v0.2.0` veröffentlichen.
+2. In diesem Template `hcw-format-version.txt` auf denselben Tag ändern.
+3. In VS Code den Task `Maintainer: HCW-Format aktualisieren` ausführen.
+4. Die Änderungen unter `_extensions/FH-Campus-Wien/hcw/` mit `git diff`
+   kontrollieren.
+5. `Tutorial: PDF erstellen` ausführen und die PDF visuell prüfen.
+6. Versionsdatei und aktualisierte Erweiterung gemeinsam committen.
+
+Der Maintainer-Task führt innerhalb des Builder-Containers folgenden
+versionierten Quarto-Download aus:
+
+```shell
+quarto add FH-Campus-Wien/hcw-quarto-format@v0.2.0 --no-prompt
+```
+
+Danach prüft das Skript, ob Manifest, Logo und beide LaTeX-Partials vorhanden
+sind und ob die installierte Version zum Tag passt. Nur dieser bewusste
+Maintainer-Schritt benötigt Netzwerkzugriff. Normales Schreiben, PDF-Erstellen
+und Vorschau bleiben offlinefähig.
+
+Ohne VS Code kann dasselbe Skript ausgeführt werden.
+
+Unter macOS und Linux:
+
+```bash
+docker run --rm --platform linux/amd64 \
+  --mount "type=bind,source=$PWD,target=/work" \
+  --workdir /work \
+  --entrypoint /bin/sh \
+  ghcr.io/fh-campus-wien/hcw-document-builder:1.2.0 \
+  scripts/update-hcw-format.sh
+```
+
+Unter Windows PowerShell:
+
+```powershell
+docker run --rm --platform linux/amd64 `
+  --mount "type=bind,source=$PWD,target=/work" `
+  --workdir /work `
+  --entrypoint /bin/sh `
+  ghcr.io/fh-campus-wien/hcw-document-builder:1.2.0 `
+  scripts/update-hcw-format.sh
+```
+
+Unter Windows `cmd.exe`:
+
+```bat
+docker run --rm --platform linux/amd64 --mount "type=bind,source=%cd%,target=/work" --workdir /work --entrypoint /bin/sh ghcr.io/fh-campus-wien/hcw-document-builder:1.2.0 scripts/update-hcw-format.sh
+```
