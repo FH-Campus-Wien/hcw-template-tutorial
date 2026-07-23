@@ -1,0 +1,10 @@
+/.quarto/
+/build/
+/hcw-logo-anthrazit.png
+/.DS_Store
+*.aux
+*.log
+*.out
+/*.tex
+
+**/*.quarto_ipynb

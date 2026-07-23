@@ -1,0 +1,15 @@
+project:
+  type: default
+  output-dir: build
+
+lang: de
+bibliography: references.bib
+references-title: Quellen
+
+format:
+  hcw-pdf:
+    toc: true
+    number-sections: true
+    fig-pos: H
+    tbl-pos: H
+    keep-tex: false
