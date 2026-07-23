@@ -6,7 +6,7 @@ LuaLaTeX und die HCW-Schriften laufen ausschließlich im öffentlichen,
 versionierten Docker-Image und müssen nicht lokal installiert werden.
 
 Das Repository enthält eine freigegebene Kopie des gemeinsamen Quarto-Formats
-`hcw-pdf` Version `0.1.0`. Dadurch funktionieren PDF-Erzeugung und Vorschau nach
+`hcw-pdf` Version `0.1.1`. Dadurch funktionieren PDF-Erzeugung und Vorschau nach
 dem ersten Download des Builder-Images auch ohne Netzwerkverbindung.
 
 ## Voraussetzungen
