@@ -19,13 +19,39 @@ Unter Windows muss Docker Desktop mit Linux-Containern laufen. Das übliche
 WSL-2-Backend ist geeignet. LaTeX, Quarto und Pandoc werden nicht auf dem
 eigenen Betriebssystem installiert.
 
-## Herunterladen
+## Neues Projekt aus der Vorlage erstellen
+
+Dieses Repository ist als GitHub Template Repository eingerichtet. Für jede
+technische Anleitung wird daraus ein neues, unabhängiges Repository erstellt:
+
+1. Auf GitHub
+   [FH-Campus-Wien/hcw-template-tutorial](https://github.com/FH-Campus-Wien/hcw-template-tutorial)
+   öffnen.
+2. **Use this template → Create a new repository** auswählen.
+3. Eigentümer:in, Repository-Name und gewünschte Sichtbarkeit festlegen.
+4. **Create repository** auswählen.
+5. Das neu erstellte Repository klonen und in Visual Studio Code öffnen:
 
 ```shell
-git clone https://github.com/FH-Campus-Wien/hcw-template-tutorial.git
-cd hcw-template-tutorial
+git clone https://github.com/ORGANISATION-ODER-BENUTZER/NEUES-REPOSITORY.git
+cd NEUES-REPOSITORY
 code .
 ```
+
+Falls das Terminal auf macOS `command not found: code` meldet, wird der neue
+Projektordner über **Datei → Ordner öffnen** in VS Code geöffnet. Optional
+lässt sich der Befehl über `Cmd+Shift+P` und
+**Shell Command: Install 'code' command in PATH** aktivieren.
+
+Wenn die Hochschule bereits ein Repository für die Anleitung bereitgestellt
+hat, werden die ersten vier Schritte übersprungen und direkt dessen Clone-URL
+verwendet.
+
+Das zentrale Template-Repository sollte nicht direkt geklont werden. Andernfalls
+zeigt `origin` weiterhin auf die zentrale Vorlage, was beim späteren Pushen
+verwirrend ist. Für ein ausschließlich lokales Dokument ohne
+GitHub-Repository kann die Vorlage über **Code → Download ZIP** heruntergeladen
+und entpackt werden.
 
 ## Visual Studio Code
 
