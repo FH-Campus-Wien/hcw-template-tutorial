@@ -1,0 +1,34 @@
+# Durchführung
+
+## Projekt öffnen
+
+1. Starten Sie Visual Studio Code.
+2. Öffnen Sie den gewünschten Projektordner.
+3. Kontrollieren Sie die markierte Einstellung in @fig-vscode.
+
+![Beispielhafte Benutzeroberfläche mit geöffnetem Quarto-Dokument](images/screenshot-beispiel.png){#fig-vscode fig-alt="Schematische Visual-Studio-Code-Oberfläche. Links ist die Dateiliste, rechts ein geöffnetes Quarto-Dokument mit Titel und einem ersten Arbeitsschritt." width=92%}
+
+## Befehl ausführen
+
+Öffnen Sie ein Terminal und führen Sie den Befehl aus:
+
+```shell
+docker --version
+```
+
+Die Ausgabe sollte eine installierte Docker-Version anzeigen.
+
+> **Achtung:** Führen Sie Befehle mit administrativen Rechten nur aus, wenn die
+> Anleitung dies ausdrücklich begründet.
+
+## Ergebnis kontrollieren
+
+| Kontrolle | Erwartetes Ergebnis |
+|---|---|
+| Docker läuft | `docker info` liefert Serverinformationen |
+| Projekt ist geöffnet | `_quarto.yml` ist in VS Code sichtbar |
+| PDF wurde erstellt | `build/anleitung.pdf` existiert |
+
+: Beispiel für eine Ergebniskontrolle {#tbl-kontrolle}
+
+Die wichtigsten Prüfungen sind in @tbl-kontrolle zusammengefasst.

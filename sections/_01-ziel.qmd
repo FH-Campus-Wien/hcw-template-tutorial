@@ -1,0 +1,7 @@
+# Ziel
+
+Beschreiben Sie hier knapp, was Leser:innen nach dieser Anleitung erfolgreich
+erledigt haben werden.
+
+> **Hinweis:** Schreiben Sie vorausgesetztes Wissen und wichtige Einschränkungen
+> möglichst früh in das Dokument.

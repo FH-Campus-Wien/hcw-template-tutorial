@@ -1,0 +1,4 @@
+# Weiterführende Informationen
+
+Quarto stellt Markdown, Querverweise und PDF-Ausgabe in einer gemeinsamen
+Werkzeugkette bereit [@quarto-docs].

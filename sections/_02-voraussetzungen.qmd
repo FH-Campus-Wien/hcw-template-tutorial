@@ -1,0 +1,6 @@
+# Voraussetzungen
+
+- benötigte Hardware oder Software
+- erforderliche Berechtigungen
+- getestete Versionen
+- ungefährer Zeitbedarf

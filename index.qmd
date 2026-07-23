@@ -9,68 +9,12 @@ version: "1.0"
 output-file: anleitung.pdf
 ---
 
-# Ziel
+{{< include sections/_01-ziel.qmd >}}
 
-Beschreiben Sie hier knapp, was Leser:innen nach dieser Anleitung erfolgreich
-erledigt haben werden.
+{{< include sections/_02-voraussetzungen.qmd >}}
 
-> **Hinweis:** Schreiben Sie vorausgesetztes Wissen und wichtige Einschränkungen
-> möglichst früh in das Dokument.
+{{< include sections/_03-durchfuehrung.qmd >}}
 
-# Voraussetzungen
+{{< include sections/_04-fehlerbehebung.qmd >}}
 
-- benötigte Hardware oder Software
-- erforderliche Berechtigungen
-- getestete Versionen
-- ungefährer Zeitbedarf
-
-# Durchführung
-
-## Projekt öffnen
-
-1. Starten Sie Visual Studio Code.
-2. Öffnen Sie den gewünschten Projektordner.
-3. Kontrollieren Sie die markierte Einstellung in @fig-vscode.
-
-![Beispielhafte Benutzeroberfläche mit geöffnetem Quarto-Dokument](images/screenshot-beispiel.png){#fig-vscode fig-alt="Schematische Visual-Studio-Code-Oberfläche. Links ist die Dateiliste, rechts ein geöffnetes Quarto-Dokument mit Titel und einem ersten Arbeitsschritt." width=92%}
-
-## Befehl ausführen
-
-Öffnen Sie ein Terminal und führen Sie den Befehl aus:
-
-```shell
-docker --version
-```
-
-Die Ausgabe sollte eine installierte Docker-Version anzeigen.
-
-> **Achtung:** Führen Sie Befehle mit administrativen Rechten nur aus, wenn die
-> Anleitung dies ausdrücklich begründet.
-
-## Ergebnis kontrollieren
-
-| Kontrolle | Erwartetes Ergebnis |
-|---|---|
-| Docker läuft | `docker info` liefert Serverinformationen |
-| Projekt ist geöffnet | `_quarto.yml` ist in VS Code sichtbar |
-| PDF wurde erstellt | `build/anleitung.pdf` existiert |
-
-: Beispiel für eine Ergebniskontrolle {#tbl-kontrolle}
-
-Die wichtigsten Prüfungen sind in @tbl-kontrolle zusammengefasst.
-
-# Fehlerbehebung
-
-## Docker ist nicht erreichbar
-
-Prüfen Sie, ob Docker Desktop beziehungsweise Docker Engine gestartet ist.
-
-## Die PDF wird nicht aktualisiert
-
-Speichern Sie die geänderte `.qmd`-Datei und kontrollieren Sie das Terminal des
-laufenden Vorschau-Tasks.
-
-# Weiterführende Informationen
-
-Quarto stellt Markdown, Querverweise und PDF-Ausgabe in einer gemeinsamen
-Werkzeugkette bereit [@quarto-docs].
+{{< include sections/_05-weiterfuehrende-informationen.qmd >}}

@@ -1,6 +1,8 @@
 project:
   type: default
   output-dir: build
+  render:
+    - index.qmd
 
 lang: de
 bibliography: references.bib

@@ -25,9 +25,9 @@
         "--mount", "type=bind,source=${workspaceFolder},target=/work",
         "--workdir", "/work",
         "--publish", "127.0.0.1:4242:4242",
-        "--entrypoint", "hcw-preview",
+        "--entrypoint", "/bin/sh",
         "ghcr.io/fh-campus-wien/hcw-document-builder:1.2.0",
-        "--host", "0.0.0.0", "--port", "4242", "--no-browser"
+        "scripts/preview.sh"
       ],
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": [],

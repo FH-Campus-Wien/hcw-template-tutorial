@@ -1,0 +1,10 @@
+# Fehlerbehebung
+
+## Docker ist nicht erreichbar
+
+Prüfen Sie, ob Docker Desktop beziehungsweise Docker Engine gestartet ist.
+
+## Die PDF wird nicht aktualisiert
+
+Speichern Sie die geänderte `.qmd`-Datei und kontrollieren Sie das Terminal des
+laufenden Vorschau-Tasks.

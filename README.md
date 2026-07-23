@@ -45,8 +45,8 @@ stehen drei Tasks bereit:
 
 - `Tutorial: PDF erstellen` erzeugt `build/anleitung.pdf`.
 - `Tutorial: Vorschau starten` stellt die PDF unter
-  <http://localhost:4242/anleitung.pdf> bereit und rendert nach dem Speichern
-  automatisch neu.
+  <http://localhost:4242/> bereit, rendert nach dem Speichern automatisch neu
+  und lädt die Browseransicht anschließend neu.
 - `Tutorial: Vorschau stoppen` beendet den Vorschau-Container.
 
 `Ctrl+Shift+B` unter Windows/Linux beziehungsweise `Cmd+Shift+B` unter macOS
@@ -99,14 +99,23 @@ emuliert. Die Plattformmeldung ist kein Fehler.
 ## Projektstruktur
 
 ```text
-index.qmd                 Inhalt und Metadaten der Anleitung
+index.qmd                 Metadaten und Reihenfolge der Abschnitte
+sections/                 Inhalte der Anleitung
+├── _01-ziel.qmd
+├── _02-voraussetzungen.qmd
+├── _03-durchfuehrung.qmd
+├── _04-fehlerbehebung.qmd
+└── _05-weiterfuehrende-informationen.qmd
 _quarto.yml               Projekt- und PDF-Einstellungen
 references.bib            Literaturdatenbank im BibTeX-Format
 images/                   Screenshots und Abbildungen
 _extensions/
 └── FH-Campus-Wien/hcw/   freigegebene Kopie des gemeinsamen HCW-Formats
 hcw-format-version.txt    übernommener Release-Tag des HCW-Formats
-scripts/                  lokale Werkzeuge für Vorlagenbetreuer:innen
+scripts/                  Hilfsdateien
+├── preview.sh            Dateiwächter für die Browser-Vorschau
+├── preview.html          automatisch aktualisierte Browseransicht
+└── update-hcw-format.sh  Format-Update für Vorlagenbetreuer:innen
 .vscode/                  Tasks, Erweiterungen und Editor-Einstellungen
 build/anleitung.pdf       erzeugtes Ergebnis
 ```
@@ -131,6 +140,52 @@ Das HCW-Logo wird vom gemeinsamen Format automatisch links oben auf der
 Titelseite eingefügt.
 
 ## Struktur und Arbeitsschritte
+
+`index.qmd` ist die Steuerdatei. Nach den Metadaten bindet sie die
+Inhaltsdateien in der gewünschten Reihenfolge ein:
+
+```markdown
+{{< include sections/_01-ziel.qmd >}}
+
+{{< include sections/_02-voraussetzungen.qmd >}}
+
+{{< include sections/_03-durchfuehrung.qmd >}}
+```
+
+Die Dateien unter `sections/` enthalten kein eigenes YAML. Sie beginnen direkt
+mit einer Überschrift und normalem Markdown. Der führende Unterstrich markiert
+sie für Quarto als Include-Dateien, die nicht als eigenständige Dokumente
+gerendert werden. Die Nummern in den Dateinamen machen die vorgesehene
+Reihenfolge im Explorer sichtbar; für die tatsächliche PDF-Reihenfolge ist
+ausschließlich `index.qmd` maßgeblich.
+
+In `_quarto.yml` ist deshalb `index.qmd` als einziger Render-Einstiegspunkt
+eingetragen:
+
+```yaml
+project:
+  render:
+    - index.qmd
+```
+
+Der explizite Einstiegspunkt dokumentiert zusätzlich, dass nur eine PDF erzeugt
+werden soll. Auch neue Include-Dateien erhalten immer einen Dateinamen mit
+führendem Unterstrich.
+
+Neue Abschnitte werden als `.qmd`-Datei unter `sections/` angelegt und danach
+mit einer weiteren `include`-Zeile in `index.qmd` eingetragen. Zum Verschieben
+eines Abschnitts genügt es, die Include-Zeile zu verschieben. Zum Entfernen
+wird sie gelöscht. Auf diese Weise bleibt die Anleitung eine einzige PDF,
+obwohl der Inhalt auf mehrere übersichtliche Dateien verteilt ist.
+
+Der Vorschau-Task startet `scripts/preview.sh`. Dieses kleine Hilfsskript
+überwacht `index.qmd`, die eingebundenen Abschnitte, Bilder, Literaturdaten,
+Projekteinstellungen und das lokale HCW-Format. Eine Änderung stößt
+automatisch ein neues Rendern der Gesamt-PDF an. Änderungen, die während eines
+laufenden Builds gespeichert werden, verarbeitet es danach in einem weiteren
+Durchlauf. Bei einem Markdown-Fehler bleibt die letzte gültige PDF sichtbar;
+nach dem Korrigieren wird erneut gerendert. Das Skript läuft innerhalb des
+Linux-Containers und funktioniert daher unter Windows, macOS und Linux gleich.
 
 Überschriften werden mit `#`, `##` und `###` geschrieben. Für Abläufe eignen
 sich nummerierte Listen:

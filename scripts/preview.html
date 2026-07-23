@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HCW PDF-Vorschau</title>
+  <style>
+    html,
+    body,
+    iframe {
+      border: 0;
+      height: 100%;
+      margin: 0;
+      width: 100%;
+    }
+
+    body {
+      background: #f3f4f6;
+      color: #374151;
+      font: 16px Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    #status {
+      left: 50%;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    iframe {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="status">PDF wird erstellt …</div>
+  <iframe id="pdf" title="Vorschau der erzeugten PDF"></iframe>
+
+  <script>
+    const pdf = document.querySelector("#pdf");
+    const status = document.querySelector("#status");
+    let activeVersion = null;
+
+    async function refreshPreview() {
+      try {
+        const response = await fetch(
+          `preview-version.txt?cache=${Date.now()}`,
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          return;
+        }
+
+        const version = (await response.text()).trim();
+        if (version && version !== activeVersion) {
+          activeVersion = version;
+          pdf.src = `anleitung.pdf?version=${encodeURIComponent(version)}`;
+          pdf.style.display = "block";
+          status.style.display = "none";
+        }
+      } catch {
+        // Der nächste Polling-Durchlauf versucht es erneut.
+      }
+    }
+
+    refreshPreview();
+    window.setInterval(refreshPreview, 1000);
+  </script>
+</body>
+</html>
