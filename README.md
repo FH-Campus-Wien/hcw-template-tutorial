@@ -92,35 +92,36 @@ docker stop tutorial-preview
 Das öffentliche Image kann optional vorab geladen werden:
 
 ```shell
-docker pull --platform linux/amd64 ghcr.io/fh-campus-wien/hcw-document-builder:1.2.0
+docker pull ghcr.io/fh-campus-wien/hcw-document-builder:1.3.0
 ```
 
 ### Windows PowerShell
 
 ```powershell
-docker run --rm --platform linux/amd64 `
+docker run --rm `
   --mount "type=bind,source=$PWD,target=/work" `
   --workdir /work `
-  ghcr.io/fh-campus-wien/hcw-document-builder:1.2.0 render
+  ghcr.io/fh-campus-wien/hcw-document-builder:1.3.0 render
 ```
 
 ### Windows-Eingabeaufforderung
 
 ```bat
-docker run --rm --platform linux/amd64 --mount "type=bind,source=%cd%,target=/work" --workdir /work ghcr.io/fh-campus-wien/hcw-document-builder:1.2.0 render
+docker run --rm --mount "type=bind,source=%cd%,target=/work" --workdir /work ghcr.io/fh-campus-wien/hcw-document-builder:1.3.0 render
 ```
 
 ### macOS und Linux
 
 ```bash
-docker run --rm --platform linux/amd64 \
+docker run --rm \
   --mount "type=bind,source=$PWD,target=/work" \
   --workdir /work \
-  ghcr.io/fh-campus-wien/hcw-document-builder:1.2.0 render
+  ghcr.io/fh-campus-wien/hcw-document-builder:1.3.0 render
 ```
 
-Auf Macs mit Apple Silicon ist `linux/amd64` beabsichtigt und wird von Docker
-emuliert. Die Plattformmeldung ist kein Fehler.
+Das Image unterstützt `linux/amd64` und `linux/arm64`. Docker wählt automatisch
+die native Variante des Computers; Apple-Silicon-Macs benötigen daher keine
+AMD64-Emulation mehr.
 
 ## Projektstruktur
 
@@ -352,27 +353,27 @@ Ohne VS Code kann dasselbe Skript ausgeführt werden.
 Unter macOS und Linux:
 
 ```bash
-docker run --rm --platform linux/amd64 \
+docker run --rm \
   --mount "type=bind,source=$PWD,target=/work" \
   --workdir /work \
   --entrypoint /bin/sh \
-  ghcr.io/fh-campus-wien/hcw-document-builder:1.2.0 \
+  ghcr.io/fh-campus-wien/hcw-document-builder:1.3.0 \
   scripts/update-hcw-format.sh
 ```
 
 Unter Windows PowerShell:
 
 ```powershell
-docker run --rm --platform linux/amd64 `
+docker run --rm `
   --mount "type=bind,source=$PWD,target=/work" `
   --workdir /work `
   --entrypoint /bin/sh `
-  ghcr.io/fh-campus-wien/hcw-document-builder:1.2.0 `
+  ghcr.io/fh-campus-wien/hcw-document-builder:1.3.0 `
   scripts/update-hcw-format.sh
 ```
 
 Unter Windows `cmd.exe`:
 
 ```bat
-docker run --rm --platform linux/amd64 --mount "type=bind,source=%cd%,target=/work" --workdir /work --entrypoint /bin/sh ghcr.io/fh-campus-wien/hcw-document-builder:1.2.0 scripts/update-hcw-format.sh
+docker run --rm --mount "type=bind,source=%cd%,target=/work" --workdir /work --entrypoint /bin/sh ghcr.io/fh-campus-wien/hcw-document-builder:1.3.0 scripts/update-hcw-format.sh
 ```
