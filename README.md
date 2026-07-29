@@ -377,3 +377,9 @@ Unter Windows `cmd.exe`:
 ```bat
 docker run --rm --mount "type=bind,source=%cd%,target=/work" --workdir /work --entrypoint /bin/sh ghcr.io/fh-campus-wien/hcw-document-builder:1.3.0 scripts/update-hcw-format.sh
 ```
+
+## Hinweis zur Erstellung
+
+Diese Dokumentvorlage wurde mit Unterstützung von ChatGPT SOL 5.6 erstellt und
+weiterentwickelt. Alle Inhalte und technischen Entscheidungen wurden von den
+Projektverantwortlichen geprüft.
